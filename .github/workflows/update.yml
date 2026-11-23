@@ -1,0 +1,81 @@
+name: Actualizar datos y publicar
+
+on:
+  schedule:
+    # Horas en UTC (Castelló = UTC+1 en invierno, UTC+2 en verano).
+    - cron: '*/15 7-21 * * 0,6'   # fines de semana, cada 15 min
+    - cron: '*/30 16-21 * * 1-5'  # tardes entre semana, cada 30 min
+    - cron: '0 */3 * * *'         # resto, cada 3 horas
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Recuperar caché FBCV
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache.json
+          key: fbcv-cache-${{ github.run_id }}
+          restore-keys: fbcv-cache-
+
+      - name: Recuperar los últimos datos publicados
+        # Si la FBCV falla, se publica de nuevo lo último bueno en lugar de la semilla del repositorio.
+        run: curl -fsS "https://montoliu.github.io/nbf/data.json" -o site/data.json || true
+
+      - name: Descargar datos de la FBCV
+        id: fbcv
+        run: |
+          set +e
+          python scripts/update.py
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 0 = completo, 2 = parcial (se publica igualmente), 1 = cancelado (se conserva lo publicado)
+          if [ "$code" = "1" ]; then exit 1; fi
+          exit 0
+
+      - name: Guardar caché FBCV
+        if: always() && hashFiles('data/cache.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/cache.json
+          key: fbcv-cache-${{ github.run_id }}
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Mantener activas las tareas programadas
+        # GitHub desactiva los cron de repos públicos tras 60 días sin actividad.
+        run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt $(( 45 * 86400 )) ]; then
+            git config user.name github-actions
+            git config user.email github-actions@users.noreply.github.com
+            git commit --allow-empty -m "Mantener activas las actualizaciones"
+            git push
+          fi
