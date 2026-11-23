@@ -3,9 +3,10 @@ name: Actualizar datos y publicar
 on:
   schedule:
     # Horas en UTC (Castelló = UTC+1 en invierno, UTC+2 en verano).
-    - cron: '*/15 7-21 * * 0,6'   # fines de semana, cada 15 min
-    - cron: '*/30 16-21 * * 1-5'  # tardes entre semana, cada 30 min
-    - cron: '0 */3 * * *'         # resto, cada 3 horas
+    # Minutos desplazados de la hora en punto: GitHub retrasa o descarta más los cron a :00.
+    - cron: '5-59/15 7-21 * * 0,6'   # fines de semana, cada 15 min
+    - cron: '7,37 16-21 * * 1-5'  # tardes entre semana, cada 30 min
+    - cron: '17 */3 * * *'         # resto, cada 3 horas
   push:
     branches: [main]
   workflow_dispatch:
