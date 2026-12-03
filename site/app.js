@@ -31,7 +31,7 @@ function errors() {
 }
 function updateNotice() {
   const updated = new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',dateStyle:'long',timeStyle:'short'}).format(new Date(data.updatedAt));
-  return `<div class="update-notice"><p><strong>Última actualización:</strong> <time datetime="${esc(data.updatedAt)}">${esc(updated)}</time></p><p>Los datos de la FBCV se actualizan automáticamente: cada 15 minutos los fines de semana, cada 30 minutos las tardes de lunes a viernes y cada 3 horas el resto del tiempo. Esta página comprueba si hay datos nuevos cada 5 minutos.</p></div>`;
+  return `<div class="update-notice"><p><strong>Última actualización:</strong> <time datetime="${esc(data.updatedAt)}">${esc(updated)}</time></p><p>Los datos de la FBCV se actualizan automáticamente: cada hora entre las 8:00 y las 23:00 los sábados y domingos, y una vez al día, hacia las 22:00, de lunes a viernes. Esta página comprueba si hay datos nuevos cada 5 minutos.</p></div>`;
 }
 function results() {
   const end = shiftDate(week,6), rows = sortMatches(weeklyRows(data.teams,data.matches,week),matchOrder,matchDirection);
