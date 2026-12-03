@@ -9,6 +9,6 @@ Infantil Femenino IR Nivel 1ª Zonal, NBF CASTELLÓ BLANCO, https://www.fbcv.es/
 Infantil Femenino IR Nivel 1ª Zonal, NBF CASTELLÓ ROSA, https://www.fbcv.es/competiciones/competicion?id=2914&cat=469
 Alevín Femenino IR Nivel Autonómico, NBF CASTELLÓ, https://www.fbcv.es/competiciones/competicion?id=3081&cat=499
 Alevín Femenino IR Nivel Preferente, NBF CASTELLÓ AZUL, https://www.fbcv.es/competiciones/competicion?id=3076&cat=498
-Alevín Femenino IR Nivel 1ª Zonal, N.B. FEMENI CASTELLO, https://www.fbcv.es/competiciones/competicion?id=3061&cat=497
+Alevín Femenino IR Nivel 1ª Zonal, NBF CASTELLO BLANCO, https://www.fbcv.es/competiciones/competicion?id=3061&cat=497
 Benjamín Femenino IR Nivel Autonómico, NBF CASTELLÓ, https://www.fbcv.es/competiciones/competicion?id=3136&cat=512
-Benjamín Femenino IR Nivel Autonómico, BENJAMIN AZUL, https://www.fbcv.es/competiciones/competicion?id=3136&cat=512
+Benjamín Femenino IR Nivel Autonómico, NBF CASTELLO AZUL, https://www.fbcv.es/competiciones/competicion?id=3136&cat=512
