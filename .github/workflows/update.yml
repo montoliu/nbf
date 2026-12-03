@@ -2,10 +2,11 @@ name: Actualizar datos y publicar
 
 on:
   schedule:
-    # Las actualizaciones normales las lanza cron-job.org (ver README).
-    # Esto es solo un respaldo diario, en UTC: 6:17 en invierno, 7:17 en verano.
+    # Horas en UTC (Castelló = UTC+1 en invierno, UTC+2 en verano): en verano todo va una hora más tarde.
     # Minutos desplazados de la hora en punto: GitHub retrasa o descarta más los cron a :00.
-    - cron: '17 5 * * *'
+    - cron: '7 21 * * 1-5'      # lunes a viernes, 22:07
+    - cron: '7 7-22 * * 0,6'    # sábados y domingos, cada hora de 8:07 a 23:07
+    - cron: '17 5 * * *'        # respaldo diario, 6:17
   push:
     branches: [main]
   workflow_dispatch:
